@@ -1,5 +1,24 @@
 # Configuration
 
+GrapeTokenAuth provides many options to configure your authentication scheme.
+Generally, you will want to configure GrapeTokenAuth before the grape APIs and
+token authentication will be used. It is essential that, at minimum, mappings
+are setup in the configuration and a secret is set. These options can be set via
+a block as so:
+
+```ruby
+
+GrapeTokenAuth.configure |config|
+  config.mappings = { user: User }
+  config.secret = '1ddf793cb39f59ee4720b9b0cb513cb0d3ea2fecd312bd7251c77e15351356dc230b0cf0d364be8a6df8143767459717101640a5c5f1794cbfbd166347b9aa49'
+end
+```
+
+**Note on Secret** : generate a unique secret using `rake secret` in a rails app
+or via [these directions][secret].
+
+Refer to the table below for configuration options:
+
 
 | Configuration Key | Description | Default |
 |---|---|---|
@@ -28,3 +47,4 @@
 [smtp-mailer]: http://ruby-doc.org/stdlib-2.2.0/libdoc/net/smtp/rdoc/Net/SMTP.html
 [hmac]: http://ruby-doc.org/stdlib-2.2.0/libdoc/openssl/rdoc/OpenSSL/HMAC.html
 [messages]: https://github.com/mcordell/grape_token_auth/blob/master/lib/grape_token_auth/mail/mail.rb#L7
+[secret]: http://www.jamesbadger.ca/2012/12/18/generate-new-secret-token/
