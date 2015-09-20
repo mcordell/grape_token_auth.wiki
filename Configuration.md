@@ -1,8 +1,8 @@
 # Configuration
 
 
-| Configuration Key                        | Default                                    | description                                                                       |
-|------------------------------------------|--------------------------------------------|-----------------------------------------------------------------------------------|
+| Configuration Key | Default | description |
+|---|---|---|
 | `token_lifespan`                         | two weeks                                  | time span that GTA tokens are valid for                                           |
 | `batch_request_buffer_throttle`          | five seconds                               | timeframe in which a subsequent requests are considered "batch" requests          |
 | `change_headers_on_each_request`         | true                                       | whether new auth headers / tokens are created on each request                     |
