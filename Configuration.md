@@ -1,26 +1,26 @@
 # Configuration
 
 
-| Configuration Key | Default | description |
+| Configuration Key | Description | Default |
 |---|---|---|
-| `token_lifespan`                         | two weeks                                  | time span that GTA tokens are valid for                                           |
-| `batch_request_buffer_throttle`          | five seconds                               | timeframe in which a subsequent requests are considered "batch" requests          |
-| `change_headers_on_each_request`         | true                                       | whether new auth headers / tokens are created on each request                     |
-| `mappings`                               | an empty a hash                            | scope to class mappings                                                           |
-| `redirect_whitelist`                     | nil                                        | array of urls that are allowed to be redirected to after authentication requests  |
-| `param_white_list`                       | nil                                        | hash where key is the scope and value is array of attributes that are <br> permitted to be set on a resource |
-| `authentication_keys`                    | `[:email]`                                 | array of attributes that can be used to find a resource                           |
-| `omniauth_prefix`                        | '/omniauth'                                | url prefix where omniauth and related callbacks are mounted, this will <br> become the OmniAuth::config.path_prefix |
-| `ignore_default_serialization_blacklist` | false                                      | when set to true, the default serialization blacklist is not applied <br> only use this when you need to serialize an attribute that is in the default list              |
-| `additional_serialization_blacklist`     | an empty Array                             | list of attributes that should be ignored when serializing an object              |
-| `from_address`                           | nil                                        | the "from" email for authentication emails                                        |
-| `default_url_options`                    | an empty hash                              | url hash for creating urls in auth emails, see [HTTP][build-method]               |
-| `mailer`                                 | `SMTPMailer`                               | Mailer class used to send emails                                                  |
-| `default_password_reset_url`             | nil                                        | refault redirect url if not provided in password reset params                     |
-| `smtp_configuration`                     | an empty hash                              | SMTP configuration hash for SMTP mailer, see [SMTP][smtp-mailer]                  |
-| `secret`                                 | nil                                        | Random Hex String used to salt key generation                                     |
-| `digest`                                 | SHA256                                     | default digest method, see [HMAC][hmac]                                           |
-| `messages`                               | `GrapeTokenAuth::Mail::DEFAULT_MESSAGES`   | message classes that are used to create emails, see [DEFAULT_MESSAGES][messages]  |
+| `token_lifespan`                         | time span that GTA tokens are valid for                                                                                                                      | two weeks                                  |
+| `batch_request_buffer_throttle`          | timeframe in which a subsequent requests are considered "batch" requests                                                                                     | five seconds                               |
+| `change_headers_on_each_request`         | whether new auth headers / tokens are created on each request                                                                                                | true                                       |
+| `mappings`                               | scope to class mappings                                                                                                                                      | an empty a hash                            |
+| `redirect_whitelist`                     | array of urls that are allowed to be redirected to after authentication requests                                                                             | nil                                        |
+| `param_white_list`                       | hash where key is the scope and value is array of attributes that are <br> permitted to be set on a resource                                                 | nil                                        |
+| `authentication_keys`                    | array of attributes that can be used to find a resource                                                                                                      | `[:email]`                                 |
+| `omniauth_prefix`                        | url prefix where omniauth and related callbacks are mounted, this will <br> become the OmniAuth::config.path_prefix                                          | '/omniauth'                                |
+| `ignore_default_serialization_blacklist` | when set to true, the default serialization blacklist is not applied <br> only use this when you need to serialize an attribute that is in the default list  | false                                      |
+| `additional_serialization_blacklist`     | list of attributes that should be ignored when serializing an object                                                                                         | an empty Array                             |
+| `from_address`                           | the "from" email for authentication emails                                                                                                                   | nil                                        |
+| `default_url_options`                    | url hash for creating urls in auth emails, see [HTTP][build-method]                                                                                          | an empty hash                              |
+| `mailer`                                 | Mailer class used to send emails                                                                                                                             | `SMTPMailer`                               |
+| `default_password_reset_url`             | refault redirect url if not provided in password reset params                                                                                                | nil                                        |
+| `smtp_configuration`                     | SMTP configuration hash for SMTP mailer, see [SMTP][smtp-mailer]                                                                                             | an empty hash                              |
+| `secret`                                 | Random Hex String used to salt key generation                                                                                                                | nil                                        |
+| `digest`                                 | default digest method, see [HMAC][hmac]                                                                                                                      | SHA256                                     |
+| `messages`                               | message classes that are used to create emails, see [DEFAULT_MESSAGES][messages]                                                                             | `GrapeTokenAuth::Mail::DEFAULT_MESSAGES`   |
 
 
 
