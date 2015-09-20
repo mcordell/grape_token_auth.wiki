@@ -1,4 +1,6 @@
 # GrapeTokenAuth Wiki
 
 
+- [[Configuration|Configuration]]
+
 
