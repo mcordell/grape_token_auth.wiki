@@ -42,6 +42,72 @@ Refer to the table below for configuration options:
 | `messages`                               | message classes that are used to create emails, see [DEFAULT_MESSAGES][messages]                                                                             | `GrapeTokenAuth::Mail::DEFAULT_MESSAGES`   |
 
 
+### Param/Attribute white listing
+
+During resource creation/updating it is possible to allow other attributes on
+the model to be set. In order to do this, set the `param_white_list` on the
+configuration object. the value should be a hash where the key is the scope of
+the resource and value is an array of attributes that can be set. For example:
+
+```ruby
+GrapeTokenAuth.configure do |config|
+  config.param_white_list = [:favorite_color]
+end
+```
+
+This would allow the favorite_color attribute to set during registration.
+
+
+### Serialization and serialization blacklist
+
+There are several columns that reasonably should not be included when the
+resource object is serialized. GrapeTokenAuth defaults to excluding these
+columns:
+
+- encrypted_password
+- reset_password_token
+- reset_password_sent_at
+- remember_created_at
+- sign_in_count
+- current_sign_in_at
+- last_sign_in_at
+- current_sign_in_ip
+- last_sign_in_ip
+- password_salt
+- confirmation_token
+- confirmed_at
+- confirmation_sent_at
+- remember_token
+- unconfirmed_email
+- failed_attempts
+- unlock_token
+- locked_at
+- tokens
+
+If you would like to exclude additional columns, set the
+`additional_serialization_blacklist` on the configuration object. The value
+should be an array of columns not to be serialized. If you would like to not
+include the default blacklist, set the `ignore_default_serialization_blacklist`
+config value to false. At that point you can define your own blacklist using the
+`additional_serialization_blacklist`. For example:
+
+```ruby
+GrapeTokenAuth.configure do |config|
+  config.additional_serialization_blacklist = [:favorite_color]
+end
+```
+
+This would exclude all of the default columns and the `favorite_color` column.
+
+```ruby
+GrapeTokenAuth.configure do |config|
+  config.ignore_default_serialization_blacklist = false
+  config.additional_serialization_blacklist = [:tokens, :favorite_color]
+end
+```
+
+The above would exclude only `tokens` and `favorite_color` columns during
+serialization.
 
 [build-method]: http://ruby-doc.org/stdlib-2.2.0/libdoc/uri/rdoc/URI/HTTP.html#build-method
 [smtp-mailer]: http://ruby-doc.org/stdlib-2.2.0/libdoc/net/smtp/rdoc/Net/SMTP.html
