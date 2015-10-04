@@ -1,2 +1,2 @@
-[[Configuration|Configuration]]
-[[Model and Resource Setup|Model-and-Resource-Setup]]
+- [[Configuration|Configuration]]
+- [[Model and Resource Setup|Model-and-Resource-Setup]]
