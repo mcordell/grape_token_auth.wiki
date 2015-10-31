@@ -110,7 +110,7 @@ The above would exclude only `tokens` and `favorite_color` columns during
 serialization.
 
 [build-method]: http://ruby-doc.org/stdlib-2.2.0/libdoc/uri/rdoc/URI/HTTP.html#build-method
-[smtp-mailer]: http://ruby-doc.org/stdlib-2.2.0/libdoc/net/smtp/rdoc/Net/SMTP.html
+[smtp-mailer]: http://www.rubydoc.info/github/mikel/mail/Mail/SMTP
 [hmac]: http://ruby-doc.org/stdlib-2.2.0/libdoc/openssl/rdoc/OpenSSL/HMAC.html
 [messages]: https://github.com/mcordell/grape_token_auth/blob/master/lib/grape_token_auth/mail/mail.rb#L7
 [secret]: http://www.jamesbadger.ca/2012/12/18/generate-new-secret-token/
