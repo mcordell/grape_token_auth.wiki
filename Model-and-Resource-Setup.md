@@ -32,7 +32,6 @@ for that resource:
 
 | Column            | Type       |
 |-------------------|------------|
-|current_sign_in_at | `string`   |
 |current_sign_in_at | `datetime` |
 |last_sign_in_at    | `datetime` |
 |current_sign_in_ip | `string`   |
